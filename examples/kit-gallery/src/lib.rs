@@ -229,8 +229,8 @@ fn scroll_files() -> rune_kit::TreeModel<rune_kit::FileNode<()>> {
         "crates/rune-kit/src/overlays/popover.rs",
         "examples/kit-gallery/src/main.rs",
         "examples/kit-gallery/src/stories.rs",
-        "themes/opencode/src/icons.rs",
-        "themes/opencode/src/tree_icons.rs",
+        "themes/mcode/src/icons.rs",
+        "themes/mcode/src/tree_icons.rs",
         "Cargo.toml",
         "CHANGELOG.md",
         "README.md",
@@ -315,7 +315,7 @@ pub fn kit(s: &G, dark: bool) -> &'static Kit {
         static L: std::sync::OnceLock<Kit> = std::sync::OnceLock::new();
         return if dark { D.get_or_init(|| Kit::neutral(true)) } else { L.get_or_init(|| Kit::neutral(false)) };
     }
-    rune_theme_opencode::kit(dark)
+    rune_theme_mcode::kit(dark)
 }
 
 fn contrasted(k: &'static Kit) -> &'static Kit {
@@ -411,8 +411,8 @@ pub fn build_app() -> rune::App<G> {
             }
             false
         }),
-        fonts: rune_theme_opencode::FONTS,
-        families: rune_theme_opencode::FAMILIES,
+        fonts: rune_theme_mcode::FONTS,
+        families: rune_theme_mcode::FAMILIES,
         on_key: Some(on_key),
         ..AppSpec::new("Rune Components", (1120.0, 720.0), init, view)
     })

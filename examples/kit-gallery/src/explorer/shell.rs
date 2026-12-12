@@ -5,7 +5,7 @@ use rune_kit::{
     Badge, BadgeVariant, Button, ButtonVariant, ControlSize, IconButton, IconButtonVariant, Kit,
     ScrollBar, SegmentedControl, TextInput,
 };
-use rune_theme_opencode::icons as ic;
+use rune_theme_mcode::icons as ic;
 
 use super::{Appearance, ThemeChoice, filtered_stories, format_story_label, select_story, step_story, sync_color_scheme};
 use crate::{G, stories};

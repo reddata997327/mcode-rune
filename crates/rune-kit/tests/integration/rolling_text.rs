@@ -270,8 +270,8 @@ fn pair_view(s: &Pair, _: &mut Cx<Pair>) -> El {
 
 #[test]
 fn a_rolled_label_is_as_wide_as_the_same_string_set_as_one_text() {
-    const INTER: &[u8] = include_bytes!("../../../../themes/opencode/assets/fonts/InterVariable.ttf");
-    const PLEX: &[u8] = include_bytes!("../../../../themes/opencode/assets/fonts/IBMPlexMono-Regular.ttf");
+    const INTER: &[u8] = include_bytes!("../../../../themes/mcode/assets/fonts/InterVariable.ttf");
+    const PLEX: &[u8] = include_bytes!("../../../../themes/mcode/assets/fonts/IBMPlexMono-Regular.ttf");
     let plex = TextStyle::new(11.0, 400.0).mono();
     let inter = TextStyle::new(13.0, 400.0);
     for (text, font) in [("Copy password", plex), ("Copy password", inter), ("AVATAR Tokyo, WAVE", inter), ("$1,240.50", inter), ("Used 12 tools", inter)] {

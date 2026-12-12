@@ -12,7 +12,7 @@ on:
     paths:
       - "www/**"
       - "crates/**"
-      - "themes/opencode/**"
+      - "themes/mcode/**"
       - "examples/kit-gallery/**"
       - "scripts/web-build.sh"
       - "Cargo.toml"

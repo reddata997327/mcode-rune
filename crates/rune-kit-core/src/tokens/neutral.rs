@@ -1,5 +1,5 @@
 //! A plain theme derived from Rune's core neutral tokens (`rune::tok`), so the kit renders
-//! without any brand. Real apps use a theme crate (e.g. `rune-theme-opencode`).
+//! without any brand. Real apps use a theme crate (e.g. `rune-theme-mcode`).
 
 use rune::{Color, Shadow, TextStyle, oklch, oklcha, tok};
 

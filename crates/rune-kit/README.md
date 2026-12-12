@@ -15,13 +15,13 @@ Try every component live in your browser at [anoma.ly/rune/components/](https://
 | `crates/rune` | Elements, layout, renderer, `Theme::from_json`, box shadows, gradients, `El::anchored` overlays. | No |
 | `crates/rune-kit-core` | Canonical `Kit` token schema (`Palette`, `Elevation`, `Type`, `Radius`, `Motion`, `Glyphs`, `Metrics`), core components, `Kit::neutral`, and opt-in per-widget features (`ansi-log`, `chart`, `code-editor`, `media-viewer`, `node-graph`, `number-pad`, `sortable`, `swipe-row`, `timeline`, `wheel-picker`, `zoom-pan`, or the umbrella `studio` bundle). | No |
 | `crates/rune-kit` | 100%-compatible re-export facade over `rune-kit-core` with `studio` always enabled. | No |
-| `themes/opencode` (`rune-theme-opencode`) | OpenCode's resolved light/dark theme tokens (`assets/theme.json`), fonts, icons, and `Kit` mapping. | Yes (only here) |
+| `themes/mcode` (`rune-theme-mcode`) | OpenCode's resolved light/dark theme tokens (`assets/theme.json`), fonts, icons, and `Kit` mapping. | Yes (only here) |
 | `examples/kit-gallery` | One scene per story ID (`--kit neutral` renders on `Kit::neutral`). | Uses the theme |
 
 ## Quick start
 
 ```rust
-let k = rune_theme_opencode::kit(cx.system_dark());
+let k = rune_theme_mcode::kit(cx.system_dark());
 let mut layer = Vec::new(); // anchored overlays mounted above the body
 let body = col()
     .child(Button::new("Save").variant(ButtonVariant::Contrast).on_press(|s: &mut App| s.save()).build(k))
@@ -117,11 +117,11 @@ OPENCODE=<path/to/opencode> scripts/kit-diff.py [--only button,switch] [--scheme
 
 Renders matching `kit-gallery` scenes and Playwright Storybook stories at 2× into
 `perf/kit-diff/<story>/<scheme>/` (`web.png`, `rune.png`, `diff.png`, `side.png`, `report.md`).
-Regenerate `themes/opencode` from Storybook with:
+Regenerate `themes/mcode` from Storybook with:
 
 ```sh
-OPENCODE=<path/to/opencode> node themes/opencode/tools/theme.mjs > themes/opencode/assets/theme.json
-python3 themes/opencode/tools/icons.py "$OPENCODE/packages/ui/src/icons" > themes/opencode/src/icons.rs
+OPENCODE=<path/to/opencode> node themes/mcode/tools/theme.mjs > themes/mcode/assets/theme.json
+python3 themes/mcode/tools/icons.py "$OPENCODE/packages/ui/src/icons" > themes/mcode/src/icons.rs
 ```
 
 Intentional differences vs Linux headless Chromium:

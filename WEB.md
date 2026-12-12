@@ -382,7 +382,7 @@ on native it reads the same path from disk. Point the page's `@font-face` at the
 browser downloads it once, and build with `default-features = false` to drop the embedded fonts.
 Set `AppSpec::fonts` to static font bytes and `AppSpec::families` to your sans/mono family
 names for branding, additional weights, emoji and scripts outside the default fonts.
-For example, extend a static slice of `rune_theme_opencode::FONTS` with
+For example, extend a static slice of `rune_theme_mcode::FONTS` with
 `include_bytes!("assets/NotoColorEmoji.ttf")` and the CJK fonts your app needs, then assign
 the combined slice to `spec.fonts`. Keep the theme's sans/mono family names in `spec.families`.
 Glyphs uncovered by bundled or fetched fonts (such as emoji, CJK, and other scripts) fall through

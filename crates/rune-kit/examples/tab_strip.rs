@@ -11,7 +11,7 @@
 use rune::{AppSpec, Color, Cx, El, Tx, col, row, text};
 use rune_kit::shell::{TabDragState, TabItem, TabItemStatus, TabOrientation, TabReorder, TabStrip, TabTearOut, TearOutSpec, WindowTitlebar};
 use rune_kit::{Button, ButtonVariant, ControlSize, IconButton, IconButtonVariant, Kit};
-use rune_theme_opencode::icons as ic;
+use rune_theme_mcode::icons as ic;
 
 const PROJECTS: [(&str, &str); 5] = [("acme-web", "gray"), ("tally", "orange"), ("notes", "blue"), ("rune", "green"), ("site", "purple")];
 const TITLES: [&str; 12] = [
@@ -116,7 +116,7 @@ fn new_tab(s: &mut App) {
 /// `@opencode/ui`'s project avatar: a 16 point rounded square, the project's colour under a
 /// light sheen, its initial in 11 point semibold white.
 fn avatar(name: &str, variant: &str, k: &Kit) -> El {
-    let t = rune_theme_opencode::theme(k.dark);
+    let t = rune_theme_mcode::theme(k.dark);
     let initial = name.chars().next().unwrap_or(' ').to_ascii_uppercase().to_string();
     row()
         .size(16.0, 16.0)
@@ -239,7 +239,7 @@ fn card(s: &App, k: &Kit) -> El {
 }
 
 fn view(s: &App, cx: &mut Cx<App>) -> El {
-    let k = rune_theme_opencode::kit(cx.system_dark());
+    let k = rune_theme_mcode::kit(cx.system_dark());
     let mut layer = Vec::new();
     let bar = titlebar(s, cx, k, &mut layer);
     rune_kit::root(
@@ -250,8 +250,8 @@ fn view(s: &App, cx: &mut Cx<App>) -> El {
 
 fn main() {
     rune::App::new(AppSpec {
-        fonts: rune_theme_opencode::FONTS,
-        families: rune_theme_opencode::FAMILIES,
+        fonts: rune_theme_mcode::FONTS,
+        families: rune_theme_mcode::FAMILIES,
         scenes: &[("tabs", |s: &mut App| *s = init()), ("overflow", |s: &mut App| *s = with_tabs(40, 2)), ("single", |s: &mut App| *s = with_tabs(1, 0))],
         ..AppSpec::new("Tab strip", (1280.0, 800.0), init, view)
     })

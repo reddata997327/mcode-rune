@@ -9,7 +9,7 @@
 //!
 //! ```
 //! # use rune::{icon, row, text};
-//! # use rune_theme_opencode::file_icons;
+//! # use rune_theme_mcode::file_icons;
 //! # let _ =
 //! row().gap(8.0).child(icon(file_icons::file("src/util/format.ts"), 16.0)).child(text("format.ts"))
 //! # ;

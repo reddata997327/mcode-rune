@@ -71,7 +71,7 @@ fn label_font(k: &Kit) -> TextStyle {
 ///
 /// ```
 /// # use rune_kit_core::{Badge, Kit, SegmentedControl};
-/// # use rune_theme_opencode::icons;
+/// # use rune_theme_mcode::icons;
 /// # let k = Kit::neutral(true);
 /// # let _ =
 /// SegmentedControl::new(&["Comments", "Checks"], Some(0))
@@ -132,7 +132,7 @@ impl SegmentedControl {
     ///
     /// ```
     /// # use rune_kit_core::{Kit, SegmentedControl};
-    /// # use rune_theme_opencode::icons;
+    /// # use rune_theme_mcode::icons;
     /// # let k = Kit::neutral(true);
     /// # let _ =
     /// SegmentedControl::icons_only(&[("List", &icons::BULLET_LIST), ("Code", &icons::CODE)], Some(0))
@@ -204,7 +204,7 @@ impl SegmentedControl {
     ///
     /// ```
     /// # use rune_kit_core::{Kit, SegmentedControl};
-    /// # use rune_theme_opencode::icons;
+    /// # use rune_theme_mcode::icons;
     /// # let k = Kit::neutral(true);
     /// # let _ =
     /// SegmentedControl::new(&["List", "Code"], Some(0))
@@ -228,7 +228,7 @@ impl SegmentedControl {
     ///
     /// ```
     /// # use rune_kit_core::{Kit, SegmentedControl};
-    /// # use rune_theme_opencode::icons;
+    /// # use rune_theme_mcode::icons;
     /// # let k = Kit::neutral(true);
     /// # let _ =
     /// SegmentedControl::icons_only(&[("List", &icons::BULLET_LIST), ("Code", &icons::CODE)], Some(0))
@@ -274,7 +274,7 @@ impl SegmentedControl {
     ///
     /// ```
     /// # use rune_kit_core::{Kit, SegmentedControl};
-    /// # use rune_theme_opencode::icons;
+    /// # use rune_theme_mcode::icons;
     /// # let k = Kit::neutral(true);
     /// # let _ =
     /// SegmentedControl::new(&["List", "Grid"], Some(0))
@@ -293,7 +293,7 @@ impl SegmentedControl {
     ///
     /// ```
     /// # use rune_kit_core::{Kit, SegmentedControl};
-    /// # use rune_theme_opencode::icons;
+    /// # use rune_theme_mcode::icons;
     /// # let k = Kit::neutral(true);
     /// # let _ =
     /// SegmentedControl::new(&["", ""], Some(0))

@@ -1,5 +1,5 @@
 //! The semantic token schema every rune-kit component reads. A theme fills one `Kit` per
-//! appearance (see `rune-theme-opencode` for the OpenCode theme, or [`Kit::neutral`]).
+//! appearance (see `rune-theme-mcode` for the OpenCode theme, or [`Kit::neutral`]).
 //! Components never name raw colours, sizes or fonts outside these fields.
 
 use rune::{Anim, Color, Curve, Easing, El, Icon, Shadow, Spring, TextStyle};

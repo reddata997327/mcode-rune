@@ -109,14 +109,14 @@ struct S {
 }
 
 fn view(s: &S, _: &mut Cx<S>) -> El {
-    let kit = rune_theme_opencode::kit(s.dark);
+    let kit = rune_theme_mcode::kit(s.dark);
     col().w_full().padding(16.0).child(
         Markdown::new(s.src).style(MarkdownStyle::from_kit(kit)).streaming(s.streaming).build(kit),
     )
 }
 
 fn render(src: &'static str, dark: bool, streaming: bool, width: f32) -> String {
-    let text = TextSystem::new(rune_theme_opencode::FONTS, rune_theme_opencode::FAMILIES);
+    let text = TextSystem::new(rune_theme_mcode::FONTS, rune_theme_mcode::FAMILIES);
     let mut rt = Runtime::with_text(S { src, dark, streaming }, view, (width, 900.0), Env::new(dark, 2.0), text);
     // Keep stored golden JSONs bit-identical to linear-light token resolution.
     rt.set_srgb_blend(false);

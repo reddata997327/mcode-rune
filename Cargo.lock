@@ -920,7 +920,7 @@ dependencies = [
  "rune-kit",
  "rune-light",
  "rune-motion",
- "rune-theme-opencode",
+ "rune-theme-mcode",
  "wgpu",
 ]
 
@@ -2401,7 +2401,7 @@ dependencies = [
  "rune",
  "rune-kit",
  "rune-knobs",
- "rune-theme-opencode",
+ "rune-theme-mcode",
  "wasm-bindgen",
  "wgpu",
 ]
@@ -4666,7 +4666,7 @@ dependencies = [
  "resvg",
  "rune",
  "rune-kit-core",
- "rune-theme-opencode",
+ "rune-theme-mcode",
  "serde_json",
 ]
 
@@ -4684,7 +4684,7 @@ dependencies = [
  "rune-highlights",
  "rune-mermaid",
  "rune-motion",
- "rune-theme-opencode",
+ "rune-theme-mcode",
  "serde_json",
  "skrifa",
  "tiny-skia 0.12.0",
@@ -4987,7 +4987,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "rune-theme-opencode"
+name = "rune-theme-mcode"
 version = "0.0.1"
 dependencies = [
  "rune",

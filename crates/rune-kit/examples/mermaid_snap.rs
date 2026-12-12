@@ -17,15 +17,15 @@ fn state() -> State {
 }
 
 fn view(s: &State, _: &mut Cx<State>) -> El {
-    let kit = rune_theme_opencode::kit(s.dark);
+    let kit = rune_theme_mcode::kit(s.dark);
     let md = Markdown::new(&s.doc).style(MarkdownStyle::from_kit(kit)).build(kit);
     col().w_full().h_full().padding(16.0).fill(kit.c.bg_base).child(md)
 }
 
 fn main() {
     rune::run(AppSpec {
-        fonts: rune_theme_opencode::FONTS,
-        families: rune_theme_opencode::FAMILIES,
+        fonts: rune_theme_mcode::FONTS,
+        families: rune_theme_mcode::FAMILIES,
         ..AppSpec::new("Mermaid", (712.0, 900.0), state, view)
     });
 }

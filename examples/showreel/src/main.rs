@@ -69,7 +69,7 @@ fn main() {
             include_bytes!("../../../crates/rune/assets/Inter-Regular.ttf"),
             include_bytes!("../../../crates/rune/assets/Inter-Medium.ttf"),
             include_bytes!("../../../crates/rune/assets/Inter-SemiBold.ttf"),
-            include_bytes!("../../../themes/opencode/assets/fonts/IBMPlexMono-Medium.ttf"),
+            include_bytes!("../../../themes/mcode/assets/fonts/IBMPlexMono-Medium.ttf"),
         ],
         families: ("Inter", "IBM Plex Mono"),
         poll: Some(|s, t, _| {

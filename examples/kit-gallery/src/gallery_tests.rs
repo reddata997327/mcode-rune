@@ -338,7 +338,7 @@ fn hash_story_frame(rt: &rune::Runtime<G>, include_x_width: bool) -> (u64, u64, 
 }
 
 /// Standing guard: pins the default look of every control, container and overlay story across
-/// `rune_theme_opencode` and `Kit::neutral` (light and dark) against the committed baseline
+/// `rune_theme_mcode` and `Kit::neutral` (light and dark) against the committed baseline
 /// `golden/default-look.txt`. Runs in an ordinary `cargo test -p kit-gallery` with no window.
 ///
 /// To accept an intentional default-look change, run:
@@ -347,7 +347,7 @@ fn hash_story_frame(rt: &rune::Runtime<G>, include_x_width: bool) -> (u64, u64, 
 fn ensure_gallery_fonts(rt: &mut rune::Runtime<G>) {
     static LOAD_FONTS: std::sync::Once = std::sync::Once::new();
     LOAD_FONTS.call_once(|| {
-        for &bytes in rune_theme_opencode::FONTS {
+        for &bytes in rune_theme_mcode::FONTS {
             let _ = rt.add_font(bytes);
         }
     });
@@ -379,7 +379,7 @@ fn pinned_default_look_baseline() {
                     saved_families = Some((sans.to_owned(), mono.to_owned()));
                 }
                 ensure_gallery_fonts(&mut rt);
-                let (sans, mono) = rune_theme_opencode::FAMILIES;
+                let (sans, mono) = rune_theme_mcode::FAMILIES;
                 rt.set_font_families(sans, mono);
                 rt.frame(0.0);
                 rt.settle_all();
@@ -434,7 +434,7 @@ fn pinned_default_look_baseline() {
     );
 }
 
-/// Standing check: every overlay story under `Kit::neutral` and `rune_theme_opencode::kit`
+/// Standing check: every overlay story under `Kit::neutral` and `rune_theme_mcode::kit`
 /// produces bit-identical element geometry and GPU paint instances whether `Kit::metrics` is
 /// left at `Metrics::default()` or explicitly populated with the literal default values from
 /// #2362 and #2364. Also asserts each `::kit(&k)` returns those exact literal defaults.
@@ -528,7 +528,7 @@ fn overlay_default_metrics_match_explicit_kit_defaults() {
         }
         let mut rt = rune::Runtime::new(g, pin_view, (720.0, 480.0), rune::Env::new(dark, 1.0));
         ensure_gallery_fonts(&mut rt);
-        let (sans, mono) = rune_theme_opencode::FAMILIES;
+        let (sans, mono) = rune_theme_mcode::FAMILIES;
         rt.set_font_families(sans, mono);
         rt.frame(0.0);
         rt.settle_all();
@@ -575,7 +575,7 @@ fn overlay_default_metrics_match_explicit_kit_defaults() {
         ("opencode-dark", false, true),
         ("opencode-light", false, false),
     ] {
-        let base = if neutral { Kit::neutral(dark) } else { rune_theme_opencode::kit(dark).clone() };
+        let base = if neutral { Kit::neutral(dark) } else { rune_theme_mcode::kit(dark).clone() };
         assert_eq!(DialogMetrics::kit(&base), LITERAL_DIALOG, "{theme}: DialogMetrics::kit default");
         assert_eq!(PopupRowMetrics::kit(&base), LITERAL_POPUP_ROW, "{theme}: PopupRowMetrics::kit default");
         assert_eq!(SelectMetrics::kit(&base), LITERAL_SELECT, "{theme}: SelectMetrics::kit default");

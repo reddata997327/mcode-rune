@@ -150,8 +150,8 @@ fn rebuilding_a_view_runs_the_highlighter_once_per_block() {
 #[cfg(feature = "syntax")]
 #[test]
 fn highlighting_never_moves_a_glyph() {
-    const INTER: &[u8] = include_bytes!("../../../../themes/opencode/assets/fonts/InterVariable.ttf");
-    const PLEX: &[u8] = include_bytes!("../../../../themes/opencode/assets/fonts/IBMPlexMono-Regular.ttf");
+    const INTER: &[u8] = include_bytes!("../../../../themes/mcode/assets/fonts/InterVariable.ttf");
+    const PLEX: &[u8] = include_bytes!("../../../../themes/mcode/assets/fonts/IBMPlexMono-Regular.ttf");
     let mut ts = TextSystem::new(&[INTER, PLEX], ("Inter", "IBM Plex Mono"));
     let style = MarkdownStyle::neutral(true);
     let font = style.code_block;

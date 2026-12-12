@@ -3,7 +3,7 @@
 
 use rune::{Edge, El, TextEdit, TextStyle, Tx, col, el, row, text};
 use rune_kit::*;
-use rune_theme_opencode::icons as ic;
+use rune_theme_mcode::icons as ic;
 
 use crate::G;
 

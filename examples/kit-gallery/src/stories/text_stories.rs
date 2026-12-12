@@ -2,7 +2,7 @@
 
 use rune::{El, TextEdit, TextStyle, Tx, col, row, text};
 use rune_kit::*;
-use rune_theme_opencode::icons as ic;
+use rune_theme_mcode::icons as ic;
 
 use super::caption;
 use crate::G;

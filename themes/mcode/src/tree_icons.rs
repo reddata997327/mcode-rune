@@ -5,7 +5,7 @@
 //!
 //! ```
 //! # use rune::icon;
-//! # use rune_theme_opencode::{kit, tree_icons};
+//! # use rune_theme_mcode::{kit, tree_icons};
 //! # struct Node { path: String }
 //! # let node = Node { path: "src/main.rs".into() };
 //! # let (selected, dark) = (true, true);

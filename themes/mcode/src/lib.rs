@@ -5,10 +5,10 @@
 //! ```
 //! # use rune::{Cx, El};
 //! # fn _view(cx: &Cx<()>) -> El {
-//! let k = rune_theme_opencode::kit(cx.system_dark());
+//! let k = rune_theme_mcode::kit(cx.system_dark());
 //! rune_kit::Button::new("Save").build(k)
 //! # }
-//! # let _ = rune_kit::Button::new("Save").build(rune_theme_opencode::kit(true));
+//! # let _ = rune_kit::Button::new("Save").build(rune_theme_mcode::kit(true));
 //! ```
 
 #![forbid(unsafe_code)]

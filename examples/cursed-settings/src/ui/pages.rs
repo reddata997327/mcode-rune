@@ -1,6 +1,6 @@
 use rune::{El, Spring, Transition, Tx, col, el, icon, row};
 use rune_kit::{Badge, BadgeVariant, Button, ControlSize, Kit, SegmentedControl, Select, TextInput};
-use rune_theme_opencode::icons as oc;
+use rune_theme_mcode::icons as oc;
 
 use super::{app_tile, header, hx, item, mat, mk, muted, node, section, setting, slider, tap, toggle_row};
 use crate::{APPEARANCES, Cursed, HAPTICS, Page};

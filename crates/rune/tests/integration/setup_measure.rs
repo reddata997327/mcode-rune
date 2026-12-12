@@ -8,7 +8,7 @@ use rune::text::{measure, with_families};
 use rune::{App, AppSpec, Env, TextStyle, col, row, text};
 
 const INTER: &[u8] = include_bytes!("../../assets/Inter-Regular.ttf");
-const PLEX: &[u8] = include_bytes!("../../../../themes/opencode/assets/fonts/IBMPlexMono-Regular.ttf");
+const PLEX: &[u8] = include_bytes!("../../../../themes/mcode/assets/fonts/IBMPlexMono-Regular.ttf");
 const STYLE: TextStyle = TextStyle::new(14.0, 400.0);
 const CODE: &str = "let mono = 42; // iiiiiiiiii";
 

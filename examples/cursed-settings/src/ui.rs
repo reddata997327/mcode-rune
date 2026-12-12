@@ -7,7 +7,7 @@ mod pages;
 use rune::tok::motion;
 use rune::{Align, Color, Cx, Drag, El, Phase, Shape, TextStyle, Tx, canvas, col, el, icon, row, spacer, text};
 use rune_kit::{Button, ButtonVariant, Kit, Switch, TextInput, Toast, ToastRegion};
-use rune_theme_opencode::icons as oc;
+use rune_theme_mcode::icons as oc;
 
 use crate::{Cursed, PAGES, Page, icons};
 
@@ -74,7 +74,7 @@ pub fn dark_theme(s: &Cursed, system_dark: bool) -> bool {
 
 pub fn view(s: &Cursed, cx: &mut Cx<Cursed>) -> El {
     cx.reduced_motion(s.p.reduce_motion);
-    let k = rune_theme_opencode::kit(dark_theme(s, cx.system_dark()));
+    let k = rune_theme_mcode::kit(dark_theme(s, cx.system_dark()));
     let hair = 1.0 / cx.env().scale;
     let c = &k.c;
     let mut overlays = Vec::new();

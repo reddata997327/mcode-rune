@@ -2,7 +2,7 @@
 //!
 //! Components mirror `@opencode/ui`'s names, variants, sizes and states so screens port from
 //! the Solid app by name, but they read only semantic tokens from a [`Kit`]. The OpenCode
-//! look is one theme (`rune-theme-opencode`), supplied as data; [`Kit::neutral`] renders the
+//! look is one theme (`rune-theme-mcode`), supplied as data; [`Kit::neutral`] renders the
 //! same components on Rune's core neutral tokens.
 //!
 //! Each component is a builder that ends in `.build(&kit) -> El`. Handlers attach through the

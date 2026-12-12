@@ -7,7 +7,7 @@ use rune::{App, AppSpec, Cx, El, Env, Runtime, col, row};
 use rune_kit::*;
 
 fn gallery_card(_: &(), cx: &mut Cx<()>) -> El {
-    let k = rune_theme_opencode::kit(cx.system_dark());
+    let k = rune_theme_mcode::kit(cx.system_dark());
     let controls = row()
         .gap(12.0)
         .child(Button::new("Save").variant(ButtonVariant::Contrast).build(k))
@@ -35,7 +35,7 @@ fn kit_offscreen_default_matches_app_window_within_1_lsb() {
     let Some(gpu) = Gpu::test_headless() else { return };
     let (w, h) = (320u32, 128u32);
     for dark in [false, true] {
-        let text = TextSystem::new(rune_theme_opencode::FONTS, rune_theme_opencode::FAMILIES);
+        let text = TextSystem::new(rune_theme_mcode::FONTS, rune_theme_mcode::FAMILIES);
         let mut rt = Runtime::with_text((), gallery_card, (w as f32, h as f32), Env::new(dark, 1.0), text);
         rt.frame(0.0);
         rt.settle_all();
@@ -51,8 +51,8 @@ fn kit_offscreen_default_matches_app_window_within_1_lsb() {
         let png = dir.join("snap.png");
         let theme = if dark { "dark" } else { "light" };
         App::new(AppSpec {
-            fonts: rune_theme_opencode::FONTS,
-            families: rune_theme_opencode::FAMILIES,
+            fonts: rune_theme_mcode::FONTS,
+            families: rune_theme_mcode::FAMILIES,
             ..AppSpec::new("kit-srgb", (w as f32, h as f32), || (), gallery_card)
         })
         .args(["--snap", png.to_str().unwrap(), "--scale", "1", "--theme", theme].map(String::from))

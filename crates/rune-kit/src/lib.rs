@@ -18,7 +18,7 @@ mod tests {
     fn facade_core_and_theme_share_canonical_kit_and_studio_types() {
         assert_eq!(TypeId::of::<super::Kit>(), TypeId::of::<rune_kit_core::Kit>());
         assert_eq!(TypeId::of::<super::CodeEditor>(), TypeId::of::<rune_kit_core::CodeEditor>());
-        let themed: &'static super::Kit = rune_theme_opencode::kit(true);
+        let themed: &'static super::Kit = rune_theme_mcode::kit(true);
         let _btn = super::Button::new("Save").build(themed);
         let edit = rune::TextEdit::new("fn main() {}");
         let _editor = super::CodeEditor::new(&edit).build(themed);

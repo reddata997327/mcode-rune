@@ -207,8 +207,8 @@ fn main() {
                     s.p.reduce_motion = true;
                 }),
             ],
-            fonts: rune_theme_opencode::FONTS,
-            families: rune_theme_opencode::FAMILIES,
+            fonts: rune_theme_mcode::FONTS,
+            families: rune_theme_mcode::FAMILIES,
             setup: None,
             poll: Some(poll),
             on_key: None,

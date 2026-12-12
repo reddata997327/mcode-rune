@@ -53,7 +53,7 @@ fn disabled_controls_match_legacy_pixels() {
                 "ui-switch--states", "ui-menu--basic", "ui-segmented-control--basic"] {
                 let Some((_, setup)) = stories::SCENES.iter().find(|(id, _)| *id == story) else { panic!("missing {story}") };
                 let mut s = init(); setup(&mut s);
-                let text = rune::text::TextSystem::new(rune_theme_opencode::FONTS, rune_theme_opencode::FAMILIES);
+                let text = rune::text::TextSystem::new(rune_theme_mcode::FONTS, rune_theme_mcode::FAMILIES);
                 let mut rt = rune::Runtime::with_text(s, view, (1024.0, 800.0), rune::Env { scale, system_dark: dark }, text);
                 rt.frame(0.0); rt.settle_all(); rt.frame(0.0);
                 if record && story == "ui-button--all-states" {
@@ -85,7 +85,7 @@ fn disabled_controls_gpu_cost() {
     let Some(gpu) = Gpu::test_headless() else { return };
     assert!(gpu.device.features().contains(wgpu::Features::TIMESTAMP_QUERY));
     eprintln!("adapter: {:?}", gpu.adapter.get_info());
-    let text = rune::text::TextSystem::new(rune_theme_opencode::FONTS, rune_theme_opencode::FAMILIES);
+    let text = rune::text::TextSystem::new(rune_theme_mcode::FONTS, rune_theme_mcode::FAMILIES);
     let mut rt = rune::Runtime::with_text(init(), disabled_controls, (1024.0, 640.0),
         rune::Env { scale: 2.0, system_dark: true }, text);
     rt.frame(0.0); rt.settle_all(); rt.frame(0.0);

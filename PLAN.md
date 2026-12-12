@@ -13,7 +13,7 @@ agents.
 
 **Direction:** Rune apps carry their own token-driven design language on every platform rather than
 imitating per-OS controls, while keeping behaviour native (IME, accessibility, windowing,
-clipboard, scroll momentum). Rune itself ships no brand: `themes/opencode` and `rune-kit` are the
+clipboard, scroll momentum). Rune itself ships no brand: `themes/mcode` and `rune-kit` are the
 reference theme and component library, proven by recreating OpenCode Desktop natively across all
 three desktops.
 
@@ -22,7 +22,7 @@ three desktops.
 | Language | Rust (2024), thin `objc2`/JNI/Swift host shims where an OS API requires them | Zig, C++, Swift-only |
 | GPU | Native Apple Metal backend (`metal-backend`, `objc2-metal` via `wgpu::custom`) by default on macOS; `wgpu` on Windows, Linux, web, Android, and by default on iOS | Hand-written Vulkan/D3D12 |
 | Renderer | Single instanced 128-byte uber-quad SDF pass + R8 glyph atlas + GPU outline text (`Windfoil`, `Slug`, `Lcd`); inline soft-edge clips; `vello_gpu` sparse strips for complex vector art remain **Target** | Compute Vello, Skia |
-| Look | Brand-free semantic token core + `rune-kit` + external theme crates (`themes/opencode`); optional Apple `NSGlassEffectView` / Windows Mica / Wayland blur underlays | Framework-baked brand |
+| Look | Brand-free semantic token core + `rune-kit` + external theme crates (`themes/mcode`); optional Apple `NSGlassEffectView` / Windows Mica / Wayland blur underlays | Framework-baked brand |
 | Text | Parley + HarfRust + skrifa + fontique with two-tier shape/rewrap cache; `FontSmoothing::On` (CoreGraphics pipeline port) on macOS/Mac web, `WindfoilChromium` elsewhere | CoreText-only, cosmic-text |
 | Text editing / IME | **Built:** `TextEdit` (`rune-edit`: rich marks, blocks, pills, multi-caret, undo) + native IME bridges (macOS, Windows, Wayland, Android `InputConnection`, iOS `UITextInput` + selection handles/edit menu, web `<textarea>`). **Target:** rope/`sum_tree` backing, iOS magnifying loupe UI, and Writing Tools | Unpatched `winit` IME, hidden native fields |
 | Layout | Taffy (flex, grid, block) over `rune-taffy::LayoutStore` plus `virtual_rows` virtualization | Custom flexbox solver, SwiftUI proposals |
@@ -181,7 +181,7 @@ fn pill(s: &Recorder, _: &mut Cx<Recorder>) -> El {
 - **Framework-level theming, zero baked-in brand:** `rune-core` provides `Theme` and OKLab/OKLCH
   colour math; `crates/rune-kit` defines the semantic `Kit` schema (`Palette`, `Elevation`,
   `Type`, `Radius`, `Motion`, `Glyphs`, `Metrics`) and `Kit::neutral`.
-- **Reference theme & parity:** `themes/opencode` maps `@opencode/ui`'s light and dark tokens onto
+- **Reference theme & parity:** `themes/mcode` maps `@opencode/ui`'s light and dark tokens onto
   `Kit`, and `scripts/kit-diff.py` diffs `examples/kit-gallery` scenes against Playwright
   Storybook stories.
 
@@ -222,7 +222,7 @@ Reserved-hardware wall-clock gates remain **Target**:
 
 | Milestone | Scope | Status |
 |---|---|---|
-| **M0–M1** Core, theming, gallery, site | `rune` core, Taffy layout, analytic springs, `rune-kit`, `themes/opencode`, headless `--snap`/`--tree`/`--trace`, `site/` and `www/` | **Built** |
+| **M0–M1** Core, theming, gallery, site | `rune` core, Taffy layout, analytic springs, `rune-kit`, `themes/mcode`, headless `--snap`/`--tree`/`--trace`, `site/` and `www/` | **Built** |
 | **M2** Desktop settings & shells | Native menus, trays, shortcuts, file dialogs, IME bridges, AccessKit, `metal-backend` on macOS | **Built** |
 | **M3** Flagship desktop apps | `rune-kit` app shell, streaming Markdown, 80-language syntax (`rune-highlights`), 17 Mermaid diagrams (`rune-mermaid`), virtualized Tree/Table/DiffView | **Built** |
 | **M4** Mac overlays & materials | Non-activating `NSPanel` / Wayland `wlr-layer-shell` / Win32 overlays, `NSGlassEffectView` transaction sync, zero-copy video | **Built** |
